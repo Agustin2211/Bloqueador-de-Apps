@@ -153,6 +153,15 @@ public class MainActivity extends Activity {
         title.setText("Bloqueador de Apps");
         h.addView(title);
 
+        TextView version = text(15, false);
+        version.setTextColor(0xFF777777);
+        try {
+            version.setText("Versión " + getPackageManager().getPackageInfo(getPackageName(), 0).versionName);
+        } catch (PackageManager.NameNotFoundException e) {
+            version.setText("");
+        }
+        h.addView(version);
+
         statusText = text(21, true);
         statusText.setTextColor(Color.WHITE);
         statusText.setGravity(Gravity.CENTER);
