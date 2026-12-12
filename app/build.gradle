@@ -1,0 +1,44 @@
+plugins {
+    id 'com.android.application'
+}
+
+// En GitHub Actions, el número de ejecución sirve como número de versión,
+// así cada APK nuevo se instala encima del anterior sin perder la configuración.
+def runNumber = (System.getenv("GITHUB_RUN_NUMBER") ?: "1") as Integer
+def keystorePath = System.getenv("KEYSTORE_FILE")
+
+android {
+    namespace 'app.bloqueador'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'app.bloqueador'
+        minSdk 26
+        targetSdk 34
+        versionCode runNumber
+        versionName "1.0.${runNumber}"
+    }
+
+    signingConfigs {
+        release {
+            if (keystorePath) {
+                storeFile file(keystorePath)
+                storePassword System.getenv("KEYSTORE_PASSWORD")
+                keyAlias 'bloqueador'
+                keyPassword System.getenv("KEYSTORE_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig keystorePath ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

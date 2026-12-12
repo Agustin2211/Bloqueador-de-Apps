@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bloqueador de Apps</string>
+    <string name="service_description">Pide tu PIN antes de abrir las apps que elegiste proteger (por ejemplo, el Home Banking). Solo mira qué app se abre: no lee lo que escribís ni lo que hay en la pantalla.</string>
+</resources>
